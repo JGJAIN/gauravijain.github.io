@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gauravi Jain — Certificates & Credentials</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a1628;
+  --bg2:#0f2040;
+  --bg3:#163058;
+  --navy:#0a1628;
+  --navy2:#0f2040;
+  --gold:#b8922a;
+  --gold2:#d4aa4a;
+  --muted:#8aa0be;
+  --light:#c8d8ee;
+  --border:rgba(255,255,255,0.12);
+  --text:#e8dcc8;
+  --serif:'EB Garamond',Georgia,serif;
+  --sans:'Inter',sans-serif;
+  --green:#15803d;
+  --blue:#1d4ed8;
+  --orange:#c2410c;
+  --purple:#6d28d9;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ── BACK NAV ── */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.12);
+  padding:14px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.back-link{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--sans);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color 0.2s;
+}
+.back-link:hover{color:#ffffff}
+.back-link::before{content:'←';font-size:14px}
+.topbar-right{font-family:var(--serif);font-size:18px;color:#ffffff;font-weight:500;letter-spacing:0.02em}
+.topbar-right span{color:var(--gold2);font-style:italic}
+
+/* ── HERO ── */
+.page-hero{
+  padding:72px 48px 48px;
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+}
+.hero-left h1{color:#ffffff!important;
+  font-family:var(--serif);font-size:clamp(42px,5vw,68px);
+  font-weight:500;color:#ffffff;line-height:1.05;
+  letter-spacing:-0.01em;margin-bottom:12px;
+}
+.hero-left h1 em{color:var(--gold2);font-style:italic;font-weight:400}
+.hero-left p{font-size:14px;color:#8aa0be;font-weight:300;line-height:1.7;max-width:440px}
+.hero-rule{width:48px;height:2px;background:var(--gold2);margin:16px 0}
+.count-box{
+  text-align:right;
+}
+.count-num{font-family:var(--serif);font-size:72px;font-weight:500;color:#ffffff;line-height:1;letter-spacing:-0.03em}
+.count-lbl{font-family:var(--sans);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#8aa0be}
+
+/* ── FILTERS ── */
+.filters-wrap{max-width:1100px;margin:0 auto;padding:32px 48px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0}
+.filter-btn{
+  padding:7px 16px;border:1px solid var(--border);border-radius:999px;
+  font-family:var(--sans);font-size:12px;color:var(--muted);
+  background:rgba(255,255,255,0.03);cursor:pointer;transition:all 0.2s;
+  letter-spacing:0.03em;
+}
+.filter-btn:hover{border-color:#ffffff;color:#ffffff}
+.filter-btn.active{background:var(--navy);border-color:#ffffff;color:#fff}
+.filter-count{
+  font-size:10px;color:var(--muted);margin-left:4px;
+  background:rgba(255,255,255,0.06);padding:1px 5px;border-radius:999px;
+  transition:all 0.2s;
+}
+.filter-btn.active .filter-count{background:rgba(255,255,255,0.2);color:rgba(255,255,255,0.7)}
+
+/* ── CERT GRID ── */
+.grid-wrap{max-width:1100px;margin:0 auto;padding:32px 48px 80px}
+.cert-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:16px;
+}
+
+/* ── CERT CARD ── */
+.cert-card{
+  background:rgba(15,32,64,0.6);
+  border:1px solid var(--border);
+  padding:28px 28px 24px;
+  position:relative;
+  transition:transform 0.25s ease,box-shadow 0.25s ease,border-color 0.25s;
+  cursor:pointer;
+  overflow:hidden;
+}
+.cert-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:100%;height:3px;
+  background:var(--card-accent,var(--gold2));
+}
+.cert-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(10,22,40,0.08);
+  border-color:var(--card-accent,var(--gold2));
+}
+.cert-card.hidden{display:none}
+
+.cert-issuer-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cert-issuer{
+  font-family:var(--sans);font-size:10px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--card-accent,var(--gold2));
+  font-weight:500;
+}
+.cert-type-badge{
+  font-family:var(--sans);font-size:10px;letter-spacing:0.06em;
+  text-transform:uppercase;padding:3px 8px;border-radius:999px;
+  background:var(--badge-bg);color:var(--badge-color);
+  font-weight:400;
+}
+.cert-title{
+  font-family:var(--serif);font-size:19px;font-weight:500;
+  color:#ffffff;line-height:1.25;margin-bottom:10px;
+}
+.cert-meta{
+  font-family:var(--sans);font-size:12px;color:var(--muted);
+  font-weight:300;line-height:1.6;margin-bottom:16px;
+}
+.cert-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:14px;border-top:1px solid var(--light);
+}
+.cert-date{font-family:var(--sans);font-size:11px;color:#8aa0be;letter-spacing:0.04em}
+.cert-verify{
+  font-family:var(--sans);font-size:11px;color:var(--card-accent,var(--gold2));
+  text-decoration:none;letter-spacing:0.04em;
+  display:inline-flex;align-items:center;gap:4px;
+  transition:opacity 0.2s;
+}
+.cert-verify:hover{opacity:0.7}
+.cert-verify::after{content:'↗';font-size:10px}
+
+/* ── LIGHTBOX ── */
+.lightbox{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(10,22,40,0.85);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:24px;
+}
+.lightbox.open{display:flex}
+.lb-inner{
+  background:rgba(15,32,64,0.6);
+  max-width:760px;width:100%;
+  max-height:88vh;overflow-y:auto;
+  position:relative;
+}
+.lb-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 28px;border-bottom:1px solid rgba(255,255,255,0.12);
+  position:sticky;top:0;background:rgba(15,32,64,0.6);z-index:1;
+}
+.lb-title{font-family:var(--serif);font-size:20px;font-weight:500;color:#ffffff}
+.lb-close{
+  background:none;border:1px solid var(--border);color:var(--muted);
+  width:32px;height:32px;cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;font-family:var(--sans);border-radius:2px;
+}
+.lb-close:hover{border-color:#ffffff;color:#ffffff}
+.lb-body{padding:28px}
+.lb-issuer-badge{
+  display:inline-block;font-family:var(--sans);font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:4px 12px;border-radius:999px;margin-bottom:16px;
+}
+.lb-cert-title{
+  font-family:var(--serif);font-size:28px;font-weight:500;
+  color:#ffffff;line-height:1.2;margin-bottom:8px;
+}
+.lb-description{
+  font-family:var(--sans);font-size:14px;color:var(--muted);
+  line-height:1.8;margin-bottom:20px;font-weight:300;
+}
+.lb-details{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.lb-detail{
+  padding:6px 14px;background:rgba(255,255,255,0.06);border:1px solid var(--border);
+  font-family:var(--sans);font-size:12px;color:var(--text);
+}
+.lb-tasks{margin-top:16px}
+.lb-tasks-label{
+  font-family:var(--sans);font-size:10px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:10px;
+}
+.lb-task-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.lb-task-list li{
+  font-family:var(--sans);font-size:13px;color:var(--text);
+  padding-left:16px;position:relative;line-height:1.6;font-weight:300;
+}
+.lb-task-list li::before{content:'—';position:absolute;left:0;color:var(--gold2)}
+.lb-footer{
+  padding:16px 28px;border-top:1px solid var(--border);
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+.lb-action{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 20px;font-family:var(--sans);font-size:12px;
+  letter-spacing:0.06em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;transition:all 0.2s;border:none;
+}
+.lb-action.primary{background:var(--navy);color:#fff}
+.lb-action.primary:hover{background:var(--navy2)}
+.lb-action.secondary{background:none;border:1px solid var(--border);color:var(--muted)}
+.lb-action.secondary:hover{border-color:#ffffff;color:#ffffff}
+
+/* ── SECTION DIVIDER ── */
+.section-divider{
+  max-width:1100px;margin:0 auto;
+  padding:0 48px 16px;
+  display:flex;align-items:center;gap:16px;
+}
+.section-divider span{
+  font-family:var(--sans);font-size:10px;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap;
+}
+.section-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.cert-card{animation:fadeUp 0.5s ease forwards;opacity:0}
+.cert-card:nth-child(1){animation-delay:0.05s}
+.cert-card:nth-child(2){animation-delay:0.1s}
+.cert-card:nth-child(3){animation-delay:0.15s}
+.cert-card:nth-child(4){animation-delay:0.2s}
+.cert-card:nth-child(5){animation-delay:0.25s}
+.cert-card:nth-child(6){animation-delay:0.3s}
+.cert-card:nth-child(n+7){animation-delay:0.35s}
+
+@media(max-width:700px){
+  .topbar,.page-hero,.filters-wrap,.grid-wrap,.section-divider{padding-left:20px;padding-right:20px}
+  .page-hero{grid-template-columns:1fr;gap:16px}
+  .count-box{text-align:left}
+  .cert-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a href="index.html" class="back-link">Back to Portfolio</a>
+  <span class="topbar-right">Gauravi <span>Jain</span></span>
+</div>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="hero-left">
+    <h1>Certificates &<br><em>Credentials</em></h1>
+    <div class="hero-rule"></div>
+    <p>A complete record of certifications, simulations, workshops, and courses completed across finance, technology, marketing, and entrepreneurship.</p>
+    <div style="margin-top:20px">
+      <a href="https://drive.google.com/file/d/1XT1jXuMHn5LWfdntfwebCC1wbLp75g62/view?usp=sharing" target="_blank" style="display:inline-flex;align-items:center;gap:9px;padding:11px 22px;background:var(--gold2);color:var(--navy);font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:0.06em;text-decoration:none;text-transform:uppercase;transition:opacity .2s;" onmouseover="this.style.opacity='.82'" onmouseout="this.style.opacity='1'">
+        📄 View All Certificates PDF ↗
+      </a>
+    </div>
+  </div>
+  <div class="count-box">
+    <div class="count-num" id="visibleCount">28</div>
+    <div class="count-lbl">Credentials</div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-wrap">
+  <div class="filters" id="filterBar">
+    <button class="filter-btn active" data-cat="all" onclick="filterCerts('all')">All <span class="filter-count">28</span></button>
+    <button class="filter-btn" data-cat="finance" onclick="filterCerts('finance')">Finance & Banking <span class="filter-count">4</span></button>
+    <button class="filter-btn" data-cat="internship" onclick="filterCerts('internship')">Internships <span class="filter-count">2</span></button>
+    <button class="filter-btn" data-cat="trading" onclick="filterCerts('trading')">Trading & Markets <span class="filter-count">4</span></button>
+    <button class="filter-btn" data-cat="tech" onclick="filterCerts('tech')">Technology & AI <span class="filter-count">4</span></button>
+    <button class="filter-btn" data-cat="marketing" onclick="filterCerts('marketing')">Marketing <span class="filter-count">5</span></button>
+    <button class="filter-btn" data-cat="entrepreneurship" onclick="filterCerts('entrepreneurship')">Entrepreneurship <span class="filter-count">4</span></button>
+    <button class="filter-btn" data-cat="govt" onclick="filterCerts('govt')">Govt / MSME <span class="filter-count">4</span></button>
+    <button class="filter-btn" data-cat="other" onclick="filterCerts('other')">Other <span class="filter-count">1</span></button>
+  </div>
+</div>
+
+<!-- CERT GRID -->
+<div class="grid-wrap">
+  <div class="cert-grid" id="certGrid">
+
+    <!-- FINANCE & BANKING -->
+    <div class="cert-card" data-cat="finance" style="--card-accent:#1d4ed8;--badge-bg:#dbeafe;--badge-color:#1d4ed8"
+      onclick="openCert('jpmorgan')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">J.P. Morgan × Forage</span>
+        <span class="cert-type-badge">Simulation</span>
+      </div>
+      <h3 class="cert-title">Investment Banking Job Simulation</h3>
+      <p class="cert-meta">Completed practical tasks including M&A target analysis, financial modelling, and investment recommendations through the Forage platform.</p>
+      <div class="cert-footer">
+        <span class="cert-date">March 30, 2026</span>
+        <span class="cert-verify">Verify</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="finance" style="--card-accent:#15803d;--badge-bg:#dcfce7;--badge-color:#15803d"
+      onclick="openCert('sebi')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">SEBI / NISM</span>
+        <span class="cert-type-badge">Participation</span>
+      </div>
+      <h3 class="cert-title">SEBI Investor Awareness Test</h3>
+      <p class="cert-meta">Successfully completed the SEBI Investor Awareness Test, awarded by the National Institute of Securities Markets — a SEBI capacity building initiative.</p>
+      <div class="cert-footer">
+        <span class="cert-date">February 27, 2026</span>
+        <span class="cert-verify">Enrol. NISM20260000367998</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="finance" style="--card-accent:#b8922a;--badge-bg:#fef3c7;--badge-color:#b8922a"
+      onclick="openCert('fm_jobaaj')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Jobaaj Learnings</span>
+        <span class="cert-type-badge">Premium Award</span>
+      </div>
+      <h3 class="cert-title">Financial Modelling Workshop</h3>
+      <p class="cert-meta">Completed financial modelling workshop covering model construction, forecasting, and valuation techniques with Excel. Awarded Premium award certificate.</p>
+      <div class="cert-footer">
+        <span class="cert-date">March 2, 2024</span>
+        <span class="cert-verify">ID: AJTMS14588</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="finance" style="--card-accent:#b8922a;--badge-bg:#fef3c7;--badge-color:#b8922a"
+      onclick="openCert('equity_jobaaj')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Jobaaj Learnings</span>
+        <span class="cert-type-badge">Premium Award</span>
+      </div>
+      <h3 class="cert-title">Equity Research Workshop</h3>
+      <p class="cert-meta">Completed equity research workshop covering fundamental analysis, company research methodology, and valuation frameworks for Indian listed equities.</p>
+      <div class="cert-footer">
+        <span class="cert-date">March 2, 2024</span>
+        <span class="cert-verify">ID: A16TW14593</span>
+      </div>
+    </div>
+
+    <!-- INTERNSHIPS -->
+    <div class="cert-card" data-cat="internship" style="--card-accent:#0369a1;--badge-bg:#e0f2fe;--badge-color:#0369a1"
+      onclick="openCert('acmegrade_intern')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Acmegrade</span>
+        <span class="cert-type-badge">Internship</span>
+      </div>
+      <h3 class="cert-title">Finance Internship Certification</h3>
+      <p class="cert-meta">Successfully completed a 2-month Finance internship at Acmegrade. Found dedicated, determined and hardworking throughout the period.</p>
+      <div class="cert-footer">
+        <span class="cert-date">Jul – Sep 2023</span>
+        <span class="cert-verify">AG123070408</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="internship" style="--card-accent:#0369a1;--badge-bg:#e0f2fe;--badge-color:#0369a1"
+      onclick="openCert('iim_training')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Acmegrade × IIM Ahmedabad</span>
+        <span class="cert-type-badge">Training</span>
+      </div>
+      <h3 class="cert-title">IIM Ahmedabad CHAOS Finance Training</h3>
+      <p class="cert-meta">Completed a Finance training programme as part of the IIM Ahmedabad CHAOS initiative in association with Acmegrade. Proven competency and dedication.</p>
+      <div class="cert-footer">
+        <span class="cert-date">Jul – Aug 2023</span>
+        <span class="cert-verify">AGC2023072235</span>
+      </div>
+    </div>
+
+    <!-- TRADING & MARKETS -->
+    <div class="cert-card" data-cat="trading" style="--card-accent:#6d28d9;--badge-bg:#ede9fe;--badge-color:#6d28d9"
+      onclick="openCert('technical_fib')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Jobaaj Learnings</span>
+        <span class="cert-type-badge">Premium Award</span>
+      </div>
+      <h3 class="cert-title">Technical Analysis — Fibonacci Retracements</h3>
+      <p class="cert-meta">Mastered technical analysis using Fibonacci Retracements by CA Saksham Agarwal — applying chart-based support/resistance level identification.</p>
+      <div class="cert-footer">
+        <span class="cert-date">March 2, 2024</span>
+        <span class="cert-verify">ID: AIDKI14590</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="trading" style="--card-accent:#6d28d9;--badge-bg:#ede9fe;--badge-color:#6d28d9"
+      onclick="openCert('candlestick')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Jobaaj Learnings</span>
+        <span class="cert-type-badge">Premium Award</span>
+      </div>
+      <h3 class="cert-title">Important Candlestick Patterns for Price Action Trading</h3>
+      <p class="cert-meta">Completed course on key candlestick patterns used in price action trading — identifying reversal and continuation patterns on live charts.</p>
+      <div class="cert-footer">
+        <span class="cert-date">March 2, 2024</span>
+        <span class="cert-verify">ID: AS2B414589</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="trading" style="--card-accent:#6d28d9;--badge-bg:#ede9fe;--badge-color:#6d28d9"
+      onclick="openCert('pivot')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Jobaaj Learnings</span>
+        <span class="cert-type-badge">Premium Award</span>
+      </div>
+      <h3 class="cert-title">Pivot Points</h3>
+      <p class="cert-meta">Completed course on Pivot Points — a key technical analysis tool for identifying potential support/resistance price levels in intraday and swing trading.</p>
+      <div class="cert-footer">
+        <span class="cert-date">March 2, 2024</span>
+        <span class="cert-verify">ID: A2YKG14586</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="trading" style="--card-accent:#c2410c;--badge-bg:#fee2e2;--badge-color:#c2410c"
+      onclick="openCert('crypto')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">MyCaptain</span>
+        <span class="cert-type-badge">Competency</span>
+      </div>
+      <h3 class="cert-title">Cryptocurrency Trading Course</h3>
+      <p class="cert-meta">Conducted analysis, practiced mock trading, learned trading strategies, and built a diverse crypto portfolio. Guided by Captain Ankit Raj Bachchan.</p>
+      <div class="cert-footer">
+        <span class="cert-date">July 2023</span>
+        <span class="cert-verify">104RCWKZFPDO</span>
+      </div>
+    </div>
+
+    <!-- TECHNOLOGY & AI -->
+    <div class="cert-card" data-cat="tech" style="--card-accent:#374151;--badge-bg:#f3f4f6;--badge-color:#374151"
+      onclick="openCert('ai_fluency')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Anthropic</span>
+        <span class="cert-type-badge">Completion</span>
+      </div>
+      <h3 class="cert-title">AI Fluency: Framework & Foundations</h3>
+      <p class="cert-meta">Completed Anthropic's AI Fluency course covering AI frameworks and foundations — awarded jointly by UCC, Ringling College, HEA, and National Forum.</p>
+      <div class="cert-footer">
+        <span class="cert-date">2026</span>
+        <span class="cert-verify">Anthropic</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="tech" style="--card-accent:#374151;--badge-bg:#f3f4f6;--badge-color:#374151"
+      onclick="openCert('claude101')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Anthropic</span>
+        <span class="cert-type-badge">Completion</span>
+      </div>
+      <h3 class="cert-title">Claude 101</h3>
+      <p class="cert-meta">Completed Claude 101 — an introductory certification course on using Anthropic's Claude AI effectively for professional and analytical tasks.</p>
+      <div class="cert-footer">
+        <span class="cert-date">2026</span>
+        <span class="cert-verify">Anthropic</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="tech" style="--card-accent:#374151;--badge-bg:#f3f4f6;--badge-color:#374151"
+      onclick="openCert('claude_code')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Anthropic</span>
+        <span class="cert-type-badge">Completion</span>
+      </div>
+      <h3 class="cert-title">Claude Code in Action</h3>
+      <p class="cert-meta">Completed Claude Code in Action — advanced certification on applying Anthropic's AI for code-based workflows and technical problem solving.</p>
+      <div class="cert-footer">
+        <span class="cert-date">March 8, 2026</span>
+        <a href="https://verify.skilljar.com/c/p2ec9pdea4dz" target="_blank" class="cert-verify" onclick="event.stopPropagation()">Verify</a>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="tech" style="--card-accent:#b8922a;--badge-bg:#fef3c7;--badge-color:#b8922a"
+      onclick="openCert('tableau')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Jobaaj Learnings</span>
+        <span class="cert-type-badge">Premium Award</span>
+      </div>
+      <h3 class="cert-title">Data Tableau Workshop</h3>
+      <p class="cert-meta">Completed Data Tableau Workshop — covering data visualisation, dashboard creation, and analytics using Tableau for business intelligence.</p>
+      <div class="cert-footer">
+        <span class="cert-date">March 2, 2024</span>
+        <span class="cert-verify">ID: AFGSX14594</span>
+      </div>
+    </div>
+
+    <!-- MARKETING -->
+    <div class="cert-card" data-cat="marketing" style="--card-accent:#c2410c;--badge-bg:#fee2e2;--badge-color:#c2410c"
+      onclick="openCert('digital_mkt_ids')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">IDS / CyberShield Technologies</span>
+        <span class="cert-type-badge">Completion</span>
+      </div>
+      <h3 class="cert-title">Digital Marketing Advanced Course</h3>
+      <p class="cert-meta">Completed 3 months of Digital Marketing Advanced Course from Institute of Digital Studies, covering SEO, SEM, social media, and campaign strategy.</p>
+      <div class="cert-footer">
+        <span class="cert-date">March 31, 2023</span>
+        <span class="cert-verify">Enrol. INST1122</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="marketing" style="--card-accent:#c2410c;--badge-bg:#fee2e2;--badge-color:#c2410c"
+      onclick="openCert('digital_mkt_myc')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">MyCaptain</span>
+        <span class="cert-type-badge">Competency</span>
+      </div>
+      <h3 class="cert-title">Digital Marketing Course</h3>
+      <p class="cert-meta">Created email drip campaigns, wireframes, and YouTube scripts. Guided by Captain Jayateerth Kulkarni through MyCaptain's mentorship programme.</p>
+      <div class="cert-footer">
+        <span class="cert-date">November 2022</span>
+        <span class="cert-verify">2F8JHE5Y1I80V</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="marketing" style="--card-accent:#c2410c;--badge-bg:#fee2e2;--badge-color:#c2410c"
+      onclick="openCert('seo')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">MyCaptain</span>
+        <span class="cert-type-badge">Participation</span>
+      </div>
+      <h3 class="cert-title">Search Engine Optimization Course</h3>
+      <p class="cert-meta">Completed MyCaptain's Search Engine Optimization course covering on-page and off-page SEO, keyword research, and organic ranking strategies.</p>
+      <div class="cert-footer">
+        <span class="cert-date">January 2023</span>
+        <span class="cert-verify">12U7WR3ZCFMTP</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="marketing" style="--card-accent:#c2410c;--badge-bg:#fee2e2;--badge-color:#c2410c"
+      onclick="openCert('mkt_adv')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">MyCaptain</span>
+        <span class="cert-type-badge">Participation</span>
+      </div>
+      <h3 class="cert-title">Marketing and Advertising Course</h3>
+      <p class="cert-meta">Completed MyCaptain's Marketing and Advertising course covering brand strategy, advertising frameworks, and campaign planning fundamentals.</p>
+      <div class="cert-footer">
+        <span class="cert-date">April 2023</span>
+        <span class="cert-verify">3LUJCF4EMRGZ2</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="marketing" style="--card-accent:#b8922a;--badge-bg:#fef3c7;--badge-color:#b8922a"
+      onclick="openCert('linkedin_jobaaj')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Jobaaj Learnings</span>
+        <span class="cert-type-badge">Premium Award</span>
+      </div>
+      <h3 class="cert-title">Turbo-charged LinkedIn</h3>
+      <p class="cert-meta">Completed professional LinkedIn optimisation workshop — profile building, content strategy, networking and personal branding for career growth.</p>
+      <div class="cert-footer">
+        <span class="cert-date">March 2, 2024</span>
+        <span class="cert-verify">ID: ABFQW14591</span>
+      </div>
+    </div>
+
+    <!-- ENTREPRENEURSHIP -->
+    <div class="cert-card" data-cat="entrepreneurship" style="--card-accent:#0369a1;--badge-bg:#e0f2fe;--badge-color:#0369a1"
+      onclick="openCert('nestle')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Nestlé YEP Academy</span>
+        <span class="cert-type-badge">Completion</span>
+      </div>
+      <h3 class="cert-title">Solution Creation Entrepreneurship Training</h3>
+      <p class="cert-meta">Completed "Solution Creation" training as part of the Nestlé Youth Entrepreneurship Platform Academy — developing innovative business solutions.</p>
+      <div class="cert-footer">
+        <span class="cert-date">February 23, 2026</span>
+        <span class="cert-verify">Nestlé S.A.</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="entrepreneurship" style="--card-accent:#15803d;--badge-bg:#dcfce7;--badge-color:#15803d"
+      onclick="openCert('startup_msme')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">MSME Tech Centre Firozabad</span>
+        <span class="cert-type-badge">Training</span>
+      </div>
+      <h3 class="cert-title">How to Start Your Own Startup</h3>
+      <p class="cert-meta">Completed online training on startup creation and entrepreneurship from MSME-Technology Development Centre Firozabad, Ministry of MSME, Govt of India.</p>
+      <div class="cert-footer">
+        <span class="cert-date">Feb 18–19, 2023</span>
+        <span class="cert-verify">CDGI/Trg./2022-23/203/7</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="entrepreneurship" style="--card-accent:#b8922a;--badge-bg:#fef3c7;--badge-color:#b8922a"
+      onclick="openCert('corporate_jobaaj')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Jobaaj Learnings</span>
+        <span class="cert-type-badge">Premium Award</span>
+      </div>
+      <h3 class="cert-title">Premium Corporate Package</h3>
+      <p class="cert-meta">Completed Jobaaj Learnings' Premium Corporate Package — a comprehensive professional development programme covering finance, analytics, and career tools.</p>
+      <div class="cert-footer">
+        <span class="cert-date">March 2, 2024</span>
+        <span class="cert-verify">ID: A1H0Q14587</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="entrepreneurship" style="--card-accent:#c2410c;--badge-bg:#fee2e2;--badge-color:#c2410c"
+      onclick="openCert('biz_analytics')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">MyCaptain</span>
+        <span class="cert-type-badge">Participation</span>
+      </div>
+      <h3 class="cert-title">Business Analytics Course</h3>
+      <p class="cert-meta">Completed MyCaptain's Business Analytics course covering data-driven decision making, analytics tools, and business intelligence frameworks.</p>
+      <div class="cert-footer">
+        <span class="cert-date">February 2023</span>
+        <span class="cert-verify">3O42S5LW87J10</span>
+      </div>
+    </div>
+
+    <!-- GOVT / MSME -->
+    <div class="cert-card" data-cat="govt" style="--card-accent:#15803d;--badge-bg:#dcfce7;--badge-color:#15803d"
+      onclick="openCert('gem')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">MSME Tech Centre Bhopal</span>
+        <span class="cert-type-badge">Govt Training</span>
+      </div>
+      <h3 class="cert-title">GEM Registration, E-Marketing, Contracts & E-Tender</h3>
+      <p class="cert-meta">Completed online training on Government e-Marketplace registration, e-marketing, contracts, and e-tendering processes from MSME Technology Centre Bhopal.</p>
+      <div class="cert-footer">
+        <span class="cert-date">Jan 14–15, 2023</span>
+        <span class="cert-verify">Roll: 2022BPL020002458</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="govt" style="--card-accent:#15803d;--badge-bg:#dcfce7;--badge-color:#15803d"
+      onclick="openCert('supply_chain')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">MSME Tech Centre Bhopal</span>
+        <span class="cert-type-badge">Govt Training</span>
+      </div>
+      <h3 class="cert-title">Supply Chain Management & International Cargo & Logistics</h3>
+      <p class="cert-meta">Completed online training on Supply Chain Management, International Cargo Clearance, and Logistics Operations from MSME Technology Centre Bhopal.</p>
+      <div class="cert-footer">
+        <span class="cert-date">Jan 21–22, 2023</span>
+        <span class="cert-verify">Roll: 2022BPL020002554</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="govt" style="--card-accent:#15803d;--badge-bg:#dcfce7;--badge-color:#15803d"
+      onclick="openCert('pmp')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">MSME Tech Centre Firozabad</span>
+        <span class="cert-type-badge">Govt Training</span>
+      </div>
+      <h3 class="cert-title">Project Management Professional</h3>
+      <p class="cert-meta">Completed 3-day online training on Project Management Professional principles from MSME-Technology Development Centre Firozabad, Ministry of MSME.</p>
+      <div class="cert-footer">
+        <span class="cert-date">Jan 27–29, 2023</span>
+        <span class="cert-verify">CDGI/Trg./2022-23/183/12</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="tech" style="--card-accent:#b8922a;--badge-bg:#fef3c7;--badge-color:#b8922a"
+      onclick="openCert('excel_jobaaj')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Jobaaj Learnings</span>
+        <span class="cert-type-badge">Premium Award</span>
+      </div>
+      <h3 class="cert-title">Excel Essential Formulas and Functions</h3>
+      <p class="cert-meta">Completed Excel Essential Formulas & Functions workshop — mastering INDEX/MATCH, VLOOKUP, SUMIF, OFFSET, and advanced analytical formulas for financial modelling.</p>
+      <div class="cert-footer">
+        <span class="cert-date">March 2, 2024</span>
+        <span class="cert-verify">ID: AF7SW14592</span>
+      </div>
+    </div>
+
+    <!-- OTHER -->
+    <div class="cert-card" data-cat="other" style="--card-accent:#6d28d9;--badge-bg:#ede9fe;--badge-color:#6d28d9"
+      onclick="openCert('data_python')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">MyCaptain</span>
+        <span class="cert-type-badge">Participation</span>
+      </div>
+      <h3 class="cert-title">Data Analytics With Python Course</h3>
+      <p class="cert-meta">Completed MyCaptain's Data Analytics with Python course — covering pandas, data cleaning, visualisation, and analytical problem-solving with Python.</p>
+      <div class="cert-footer">
+        <span class="cert-date">June 2023</span>
+        <span class="cert-verify">8QL7OK7EOYGD</span>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="govt" style="--card-accent:#1d4ed8;--badge-bg:#dbeafe;--badge-color:#1d4ed8"
+      onclick="openCert('chinese')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Coursera × Peking University</span>
+        <span class="cert-type-badge">Course Certificate</span>
+      </div>
+      <h3 class="cert-title">Chinese for Beginners</h3>
+      <p class="cert-meta">Completed an online non-credit course in Chinese for Beginners, authorized by Peking University and offered through Coursera. Identity verified.</p>
+      <div class="cert-footer">
+        <span class="cert-date">October 7, 2021</span>
+        <a href="https://coursera.org/verify/DEGSGCHYPU2F" target="_blank" class="cert-verify" onclick="event.stopPropagation()">Verify</a>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="tech" style="--card-accent:#1d4ed8;--badge-bg:#dbeafe;--badge-color:#1d4ed8"
+      onclick="openCert('computers')">
+      <div class="cert-issuer-row">
+        <span class="cert-issuer">Coursera × HKUST</span>
+        <span class="cert-type-badge">Course Certificate</span>
+      </div>
+      <h3 class="cert-title">Introduction to Computers and Office Productivity Software</h3>
+      <p class="cert-meta">Completed an online course on computers and office productivity software authorized by The Hong Kong University of Science and Technology through Coursera.</p>
+      <div class="cert-footer">
+        <span class="cert-date">October 22, 2021</span>
+        <a href="https://coursera.org/verify/87Y4E6GXG747" target="_blank" class="cert-verify" onclick="event.stopPropagation()">Verify</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeCert()">
+  <div class="lb-inner">
+    <div class="lb-header">
+      <span class="lb-title" id="lbTitle">Certificate</span>
+      <button class="lb-close" onclick="closeCert()">✕</button>
+    </div>
+    <div class="lb-body" id="lbBody"></div>
+    <div class="lb-footer" id="lbFooter"></div>
+  </div>
+</div>
+
+<script>
+// ── CERT DATA ──
+const certs = {
+  jpmorgan:{title:'Investment Banking Job Simulation',issuer:'J.P. Morgan × Forage',issuerColor:'#1d4ed8',bg:'#dbeafe',date:'March 30, 2026',type:'Certificate of Completion',desc:'Completed J.P. Morgan\'s Investment Banking Job Simulation on the Forage platform over the period January 2025 to March 2026. Built practical skills directly applicable to investment banking roles.',tasks:['Find M&A targets — screened and shortlisted acquisition candidates','Target information and auction process analysis','Financial analysis — built a DCF model for Happy Hour Co. (ASX-listed)','Provide an investment recommendation with supporting analysis'],verify:'Enrolment: xBGNYnkisNa2uy9d9 | User: T23w4qj5dbfCQp8bP',verifyUrl:null},
+  sebi:{title:'SEBI Investor Awareness Test',issuer:'SEBI / NISM',issuerColor:'#15803d',bg:'#dcfce7',date:'February 27, 2026',type:'Certificate of Participation',desc:'Successfully completed the SEBI Investor Awareness Test, issued by the National Institute of Securities Markets (NISM) — a capacity-building initiative of the Securities and Exchange Board of India.',tasks:['Demonstrated investor awareness knowledge on SEBI regulations','Completed all modules of the awareness test','Enrolled under NISM testing framework'],verify:'Enrollment No: NISM20260000367998-001',verifyUrl:null},
+  fm_jobaaj:{title:'Financial Modelling Workshop',issuer:'Jobaaj Learnings',issuerColor:'#b8922a',bg:'#fef3c7',date:'March 2, 2024',type:'Certificate of Completion — Premium Award',desc:'Completed Jobaaj Learnings\' Financial Modelling Workshop — covering the construction of financial models, revenue forecasting, and Excel-based valuation models.',tasks:['Excel-based financial model construction','Revenue and cost forecasting techniques','DCF and comparable company analysis','Sensitivity analysis and scenario modelling'],verify:'Certificate ID: AJTMS14588',verifyUrl:null},
+  equity_jobaaj:{title:'Equity Research Workshop',issuer:'Jobaaj Learnings',issuerColor:'#b8922a',bg:'#fef3c7',date:'March 2, 2024',type:'Certificate of Completion — Premium Award',desc:'Completed Jobaaj Learnings\' Equity Research Workshop — covering fundamental analysis, company research methodology, and equity valuation frameworks for Indian listed companies.',tasks:['Fundamental analysis framework','Company research and industry analysis','P/E, EV/EBITDA and relative valuation','Research report writing'],verify:'Certificate ID: A16TW14593',verifyUrl:null},
+  acmegrade_intern:{title:'Finance Internship Certification',issuer:'Acmegrade',issuerColor:'#0369a1',bg:'#e0f2fe',date:'July 12 – September 12, 2023',type:'Internship Certification',desc:'Successfully completed a 2-month Finance internship at Acmegrade. Found dedicated, determined and hardworking throughout the internship period.',tasks:['Practical finance project work across 2 months','Cash budgeting and financial management assignments','Demonstrated professional dedication and analytical competency'],verify:'Certificate No: AG123070408',verifyUrl:null},
+  iim_training:{title:'IIM Ahmedabad CHAOS Finance Training',issuer:'Acmegrade × IIM Ahmedabad CHAOS',issuerColor:'#0369a1',bg:'#e0f2fe',date:'July 12 – August 12, 2023',type:'Certificate of Training Completion',desc:'Completed Finance training as part of the IIM Ahmedabad CHAOS programme in association with Acmegrade. Proven competency with utmost dedication and promise throughout the training period.',tasks:['Finance-focused training curriculum','IIM Ahmedabad CHAOS programme modules','Practical application of financial concepts'],verify:'Certificate No: AGC2023072235',verifyUrl:null},
+  technical_fib:{title:'Technical Analysis Using Fibonacci Retracements',issuer:'Jobaaj Learnings',issuerColor:'#6d28d9',bg:'#ede9fe',date:'March 2, 2024',type:'Certificate of Completion — Premium Award',desc:'Mastered technical analysis using Fibonacci Retracements by CA Saksham Agarwal — applying Fibonacci levels to identify key support and resistance zones on charts.',tasks:['Fibonacci retracement level calculation','Identifying support and resistance zones','Application to NSE/BSE equity charts','Combining Fibonacci with other technical tools'],verify:'Certificate ID: AIDKI14590',verifyUrl:null},
+  candlestick:{title:'Important Candlestick Patterns for Price Action Trading',issuer:'Jobaaj Learnings',issuerColor:'#6d28d9',bg:'#ede9fe',date:'March 2, 2024',type:'Certificate of Completion — Premium Award',desc:'Completed course on the most important candlestick patterns used in price action trading — covering reversal patterns, continuation patterns, and their trading applications.',tasks:['Single and multi-candle reversal patterns','Continuation pattern identification','Price action trading strategies','Real-chart application exercises'],verify:'Certificate ID: AS2B414589',verifyUrl:null},
+  pivot:{title:'Pivot Points',issuer:'Jobaaj Learnings',issuerColor:'#6d28d9',bg:'#ede9fe',date:'March 2, 2024',type:'Certificate of Completion — Premium Award',desc:'Completed course on Pivot Points — a widely used technical analysis tool for calculating potential intraday support and resistance levels based on prior period price data.',tasks:['Standard and Fibonacci pivot point calculations','Daily, weekly, and monthly pivot levels','Trading strategies using pivot breakouts','Combining pivots with trend analysis'],verify:'Certificate ID: A2YKG14586',verifyUrl:null},
+  crypto:{title:'Cryptocurrency Trading Course',issuer:'MyCaptain',issuerColor:'#c2410c',bg:'#fee2e2',date:'July 2023',type:'Certificate of Competency',desc:'Completed MyCaptain\'s Cryptocurrency Trading Course under guidance of Captain Ankit Raj Bachchan. Applied skills in mock trading and portfolio construction.',tasks:['Conduct a comprehensive crypto market analysis','Practice mock trading on crypto exchanges','Learn trading strategies for crypto assets','Build a diverse, risk-managed crypto portfolio'],verify:'Certificate ID: 104RCWKZFPDO',verifyUrl:null},
+  ai_fluency:{title:'AI Fluency: Framework & Foundations',issuer:'Anthropic',issuerColor:'#374151',bg:'#f3f4f6',date:'2026',type:'Certificate of Completion',desc:"Completed Anthropic's AI Fluency: Framework & Foundations course — covering the conceptual and practical foundations of AI tools and their professional applications. Jointly awarded by UCC, Ringling College of Art & Design, HEA, and National Forum.",tasks:['AI fundamentals and conceptual frameworks','Practical AI tool applications','Responsible AI use in professional contexts','Joint certification from 4 academic institutions'],verify:'Issued by Anthropic',verifyUrl:null},
+  claude101:{title:'Claude 101',issuer:'Anthropic',issuerColor:'#374151',bg:'#f3f4f6',date:'2026',type:'Certificate of Completion',desc:"Completed Anthropic's Claude 101 — an introductory certification course covering the fundamentals of using Claude AI effectively for professional research, analysis, and productivity tasks.",tasks:['Claude interface and capabilities fundamentals','Prompting strategies for professional use','AI-assisted research and analysis','Ethical and responsible AI usage'],verify:'Issued by Anthropic',verifyUrl:null},
+  claude_code:{title:'Claude Code in Action',issuer:'Anthropic',issuerColor:'#374151',bg:'#f3f4f6',date:'March 8, 2026',type:'Certificate of Completion',desc:"Completed Anthropic's Claude Code in Action — advanced certification on applying Claude's AI capabilities for technical and code-based workflows and problem solving.",tasks:['Advanced Claude technical capabilities','Code-assisted workflows and automation','Technical problem-solving with AI','Applied coding and data tasks'],verify:'Certificate No: p2ec9pdea4dz',verifyUrl:'https://verify.skilljar.com/c/p2ec9pdea4dz'},
+  tableau:{title:'Data Tableau Workshop',issuer:'Jobaaj Learnings',issuerColor:'#b8922a',bg:'#fef3c7',date:'March 2, 2024',type:'Certificate of Completion — Premium Award',desc:'Completed Data Tableau Workshop — learning to build interactive dashboards, connect data sources, and create visual analytics for business intelligence reporting.',tasks:['Tableau interface and data connection','Interactive dashboard construction','Data visualisation best practices','Business intelligence reporting'],verify:'Certificate ID: AFGSX14594',verifyUrl:null},
+  digital_mkt_ids:{title:'Digital Marketing Advanced Course',issuer:'IDS / CyberShield Technologies',issuerColor:'#c2410c',bg:'#fee2e2',date:'March 31, 2023',type:'Certificate of Completion',desc:'Completed 3 months of Digital Marketing Advanced Course from Institute of Digital Studies — comprehensive coverage of all digital marketing channels and strategy.',tasks:['Search Engine Marketing (SEM) and SEO','Social media strategy and advertising','Email marketing and automation','Campaign analytics and performance measurement'],verify:'Enrollment No: INST1122',verifyUrl:null},
+  digital_mkt_myc:{title:'Digital Marketing Course',issuer:'MyCaptain',issuerColor:'#c2410c',bg:'#fee2e2',date:'November 2022',type:'Certificate of Competency',desc:'Completed MyCaptain\'s Digital Marketing Course under guidance of Captain Jayateerth Kulkarni. Undertook applied projects in campaign creation and content strategy.',tasks:['Create a draft marketing campaign','Create an Email Drip Campaign','Create a website wireframe','Create a script for YouTube content'],verify:'Certificate ID: 2F8JHE5Y1I80V',verifyUrl:null},
+  seo:{title:'Search Engine Optimization Course',issuer:'MyCaptain',issuerColor:'#c2410c',bg:'#fee2e2',date:'January 2023',type:'Certificate of Participation',desc:"Completed MyCaptain's SEO course covering keyword research, on-page and off-page optimisation, link building, and organic traffic growth strategies.",tasks:['Keyword research and mapping','On-page SEO optimisation','Off-page SEO and link building','SEO analytics and performance tracking'],verify:'Certificate ID: 12U7WR3ZCFMTP',verifyUrl:null},
+  mkt_adv:{title:'Marketing and Advertising Course',issuer:'MyCaptain',issuerColor:'#c2410c',bg:'#fee2e2',date:'April 2023',type:'Certificate of Participation',desc:"Completed MyCaptain's Marketing and Advertising course covering brand strategy, advertising creative, media planning, and campaign performance frameworks.",tasks:['Brand strategy and positioning','Advertising creative development','Media planning and channel selection','Campaign measurement and optimisation'],verify:'Certificate ID: 3LUJCF4EMRGZ2',verifyUrl:null},
+  linkedin_jobaaj:{title:'Turbo-charged LinkedIn',issuer:'Jobaaj Learnings',issuerColor:'#b8922a',bg:'#fef3c7',date:'March 2, 2024',type:'Certificate of Completion — Premium Award',desc:'Completed Jobaaj Learnings\' LinkedIn professional development workshop — covering profile optimisation, content strategy, and professional networking for career advancement.',tasks:['LinkedIn profile optimisation strategy','Content creation and thought leadership','Professional networking and outreach','Personal branding for finance careers'],verify:'Certificate ID: ABFQW14591',verifyUrl:null},
+  nestle:{title:'Solution Creation Entrepreneurship Training',issuer:'Nestlé YEP Academy',issuerColor:'#0369a1',bg:'#e0f2fe',date:'February 23, 2026',type:'Certificate of Completion',desc:"Completed Nestlé Youth Entrepreneurship Platform's Solution Creation training — developing skills in identifying problems, designing solutions, and entrepreneurial thinking under the YEP Academy framework.",tasks:['Problem identification and framing','Solution design methodologies','Entrepreneurial thinking and validation','Presentation of solutions to industry judges'],verify:'Signed by CTO Nestlé S.A. and Head of HR',verifyUrl:null},
+  startup_msme:{title:'How to Start Your Own Startup',issuer:'MSME-Technology Development Centre, Firozabad',issuerColor:'#15803d',bg:'#dcfce7',date:'February 18–19, 2023',type:'Certificate of Completion',desc:'Completed online training on startup creation from MSME-Technology Development Centre Firozabad — a Government of India organisation under the Ministry of Micro, Small and Medium Enterprises.',tasks:['Startup ideation and concept development','Business model and planning fundamentals','Funding and financial planning for startups','Govt support schemes for MSME startups'],verify:'CDGI/Trg./2022-23/203/7',verifyUrl:null},
+  corporate_jobaaj:{title:'Premium Corporate Package',issuer:'Jobaaj Learnings',issuerColor:'#b8922a',bg:'#fef3c7',date:'March 2, 2024',type:'Certificate of Completion — Premium Award',desc:"Completed Jobaaj Learnings' comprehensive Premium Corporate Package — an all-inclusive professional development programme covering finance, analytics, Excel, trading, and career tools in a structured curriculum.",tasks:['Financial modelling and Excel mastery','Equity research and valuation methods','Technical analysis and trading skills','Professional development and LinkedIn strategy'],verify:'Certificate ID: A1H0Q14587',verifyUrl:null},
+  biz_analytics:{title:'Business Analytics Course',issuer:'MyCaptain',issuerColor:'#c2410c',bg:'#fee2e2',date:'February 2023',type:'Certificate of Participation',desc:"Completed MyCaptain's Business Analytics course — covering analytical frameworks, data interpretation, and how to make data-driven business decisions using BI tools.",tasks:['Data interpretation and insight generation','Business analytics frameworks','BI tools introduction','Decision-making with data'],verify:'Certificate ID: 3O42S5LW87J10',verifyUrl:null},
+  gem:{title:'GEM Registration, E-Marketing, Contracts & E-Tender',issuer:'MSME Technology Centre, Bhopal',issuerColor:'#15803d',bg:'#dcfce7',date:'January 14–15, 2023',type:'Certificate of Completion',desc:'Completed online training on Government e-Marketplace (GeM) registration, e-marketing, contracts management, and e-tendering from MSME Technology Centre Bhopal — a Govt of India Society.',tasks:['Government e-Marketplace (GeM) portal registration','E-marketing strategies for MSME businesses','Government contract types and terms','E-tendering process and bid submission'],verify:'Roll No: 2022BPL020002458 | P76939/T22106991',verifyUrl:null},
+  supply_chain:{title:'Supply Chain Management & International Cargo Clearance & Logistics Operations',issuer:'MSME Technology Centre, Bhopal',issuerColor:'#15803d',bg:'#dcfce7',date:'January 21–22, 2023',type:'Certificate of Completion',desc:'Completed comprehensive training on Supply Chain Management, International Cargo Clearance procedures, and Logistics Operations management from MSME Technology Centre Bhopal.',tasks:['Supply chain design and management principles','International cargo documentation and clearance','Logistics operations and last-mile delivery','Customs and import/export regulations'],verify:'Roll No: 2022BPL020002554 | P77071/T22110829',verifyUrl:null},
+  pmp:{title:'Project Management Professional',issuer:'MSME-Technology Development Centre, Firozabad',issuerColor:'#15803d',bg:'#dcfce7',date:'January 27–29, 2023',type:'Certificate of Completion',desc:'Completed 3-day online training on Project Management Professional principles from MSME-Technology Development Centre Firozabad — Ministry of MSME, Government of India.',tasks:['Project planning and scoping techniques','Resource allocation and timeline management','Risk identification and mitigation','Project monitoring and closure'],verify:'CDGI/Trg./2022-23/183/12',verifyUrl:null},
+  excel_jobaaj:{title:'Excel Essential Formulas and Functions',issuer:'Jobaaj Learnings',issuerColor:'#b8922a',bg:'#fef3c7',date:'March 2, 2024',type:'Certificate of Completion — Premium Award',desc:'Completed Excel Essential Formulas & Functions workshop — mastering the analytical formulas critical to professional financial modelling and data analysis.',tasks:['INDEX/MATCH and VLOOKUP/HLOOKUP','SUMIF, COUNTIF, AVERAGEIF families','OFFSET, INDIRECT, and dynamic ranges','Array formulas and financial functions (XIRR, NPV, IRR)'],verify:'Certificate ID: AF7SW14592',verifyUrl:null},
+  data_python:{title:'Data Analytics With Python Course',issuer:'MyCaptain',issuerColor:'#c2410c',bg:'#fee2e2',date:'June 2023',type:'Certificate of Participation',desc:"Completed MyCaptain's Data Analytics with Python course — covering data manipulation with pandas, visualisation with matplotlib, and analytical problem-solving using Python.",tasks:['Python pandas for data manipulation','Data cleaning and preprocessing','Matplotlib/seaborn visualisations','Analytical project completion'],verify:'Certificate ID: 8QL7OK7EOYGD',verifyUrl:null},
+  chinese:{title:'Chinese for Beginners',issuer:'Coursera × Peking University',issuerColor:'#1d4ed8',bg:'#dbeafe',date:'October 7, 2021',type:'Course Certificate',desc:'Completed Chinese for Beginners — an online non-credit course authorized by Peking University and offered through Coursera. Identity verified by Coursera.',tasks:['Basic Mandarin pronunciation and tones','Elementary vocabulary and phrases','Written character introduction','Conversational Chinese basics'],verify:'Verify at coursera.org/verify/DEGSGCHYPU2F',verifyUrl:'https://coursera.org/verify/DEGSGCHYPU2F'},
+  computers:{title:'Introduction to Computers and Office Productivity Software',issuer:'Coursera × HKUST',issuerColor:'#1d4ed8',bg:'#dbeafe',date:'October 22, 2021',type:'Course Certificate',desc:'Completed Introduction to Computers and Office Productivity Software — an online course authorized by The Hong Kong University of Science and Technology and offered through Coursera.',tasks:['Computer fundamentals and operating systems','Microsoft Office Suite proficiency','Spreadsheet and data management basics','Presentation and document creation'],verify:'Verify at coursera.org/verify/87Y4E6GXG747',verifyUrl:'https://coursera.org/verify/87Y4E6GXG747'},
+};
+
+// ── FILTER ──
+function filterCerts(cat){
+  const cards = document.querySelectorAll('.cert-card');
+  let count = 0;
+  cards.forEach(c => {
+    if(cat==='all' || c.dataset.cat===cat){ c.classList.remove('hidden'); count++; }
+    else c.classList.add('hidden');
+  });
+  document.getElementById('visibleCount').textContent = count;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat===cat));
+}
+
+// ── LIGHTBOX ──
+function openCert(id){
+  const d = certs[id]; if(!d) return;
+  document.getElementById('lbTitle').textContent = d.issuer;
+  document.getElementById('lbBody').innerHTML = `
+    <span class="lb-issuer-badge" style="background:${d.bg};color:${d.issuerColor}">${d.type}</span>
+    <h2 class="lb-cert-title">${d.title}</h2>
+    <p class="lb-description">${d.desc}</p>
+    <div class="lb-details">
+      <span class="lb-detail">📅 ${d.date}</span>
+      <span class="lb-detail">🏛 ${d.issuer}</span>
+    </div>
+    ${d.tasks ? `<div class="lb-tasks">
+      <p class="lb-tasks-label">What was covered</p>
+      <ul class="lb-task-list">${d.tasks.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>` : ''}
+    <div style="margin-top:16px;padding:12px 16px;background:#f8f6f2;border-left:3px solid ${d.issuerColor}">
+      <p style="font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:0.06em">${d.verify}</p>
+    </div>`;
+  const footer = document.getElementById('lbFooter');
+  footer.innerHTML = '';
+  if(d.verifyUrl){
+    const a = document.createElement('a');
+    a.href = d.verifyUrl; a.target = '_blank';
+    a.className = 'lb-action primary'; a.textContent = 'Verify Certificate ↗';
+    footer.appendChild(a);
+  }
+  const cls = document.createElement('button');
+  cls.className = 'lb-action secondary'; cls.textContent = 'Close';
+  cls.onclick = closeCert; footer.appendChild(cls);
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeCert(){ document.getElementById('lightbox').classList.remove('open'); }
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeCert(); });
+
+// Block right-click
+document.addEventListener('contextmenu', e => e.preventDefault());
+</script>
+</body>
+</html>

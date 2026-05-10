@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ridge Business Center — Real Estate DCF — Gauravi Jain</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0a1628;--navy2:#0f2040;--navy3:#163058;--gold:#b8922a;--gold2:#d4aa4a;--gold3:#f0d080;--muted:#8aa0be;--light:#c8d8ee;--border:rgba(255,255,255,0.12);--border-gold:rgba(184,146,42,0.3);--green:#22c55e;--red:#ef4444;--serif:'EB Garamond','Times New Roman',Georgia,serif;--sans:'Inter',sans-serif;}
+html{scroll-behavior:smooth}body{background:var(--navy);color:#e8dcc8;font-family:var(--serif);overflow-x:hidden;-webkit-user-select:none;user-select:none;line-height:1.6}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--navy)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+.topnav{position:sticky;top:0;z-index:200;background:rgba(10,22,40,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 48px}
+.topnav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:15px 0}
+.back-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.back-btn:hover{color:var(--gold2)}.back-btn::before{content:'←';font-size:14px}
+.nav-logo{font-family:var(--serif);font-size:18px;color:#fff;font-weight:600}.nav-logo em{color:var(--gold2);font-style:italic}
+.proj-hero{position:relative;min-height:54vh;display:flex;align-items:flex-end;overflow:hidden}
+.proj-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.05)}
+.proj-hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,40,0.98) 0%,rgba(10,22,40,0.65) 55%,rgba(10,22,40,0.2) 100%)}
+.proj-hero-content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 48px 52px;width:100%}
+.proj-eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.proj-eyebrow::before{content:'';display:inline-block;width:32px;height:1px;background:var(--gold2)}
+.proj-h1{font-family:var(--serif);font-size:clamp(30px,4.5vw,58px);font-weight:600;color:#fff;line-height:1.1;margin-bottom:14px;letter-spacing:-0.01em}
+.proj-h1 em{color:var(--gold3);font-style:italic;font-weight:400}
+.proj-tagline{font-family:var(--sans);font-size:14px;color:var(--muted);font-weight:300;max-width:600px;line-height:1.75;margin-bottom:28px}
+.proj-hero-metrics{display:flex;flex-wrap:wrap;gap:12px}
+.hm{padding:8px 16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);font-family:var(--sans);font-size:11px;color:var(--light)}
+.hm strong{color:var(--gold2);font-weight:500;display:block;font-size:16px;margin-bottom:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:60px 48px}
+.sec-label{font-family:var(--sans);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:32px;display:flex;align-items:center;gap:16px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border-gold)}
+.sec-block{margin-bottom:60px}
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:36px}
+.ic{background:var(--navy2);border:1px solid var(--border-gold);border-left:4px solid var(--gold2);padding:22px}
+.ic-num{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--gold2);line-height:1;margin-bottom:5px}
+.ic-num.g{color:var(--green)}.ic-num.r{color:var(--red)}.ic-num.w{color:#fff}
+.ic-lbl{font-family:var(--sans);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ic-desc{font-family:var(--sans);font-size:12px;color:var(--light);font-weight:300;line-height:1.6}
+.callout{background:rgba(200,168,75,0.06);border:1px solid var(--border-gold);border-left:4px solid var(--gold2);padding:18px 22px;margin-bottom:16px;display:flex;align-items:flex-start;gap:14px}
+.callout-icon{font-size:16px;flex-shrink:0;margin-top:3px}
+.callout-txt{font-family:var(--sans);font-size:13px;color:var(--light);line-height:1.75;font-weight:300}
+.callout-txt strong{color:var(--gold2);font-weight:500}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.chart-box{background:rgba(15,32,64,0.5);border:1px solid var(--border);padding:22px}
+.chart-title{font-family:var(--sans);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px}
+canvas{max-height:260px}
+.tbl-scroll{overflow-x:auto;border:1px solid var(--border);margin-bottom:16px}
+.dt{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:12px}
+.dt th{background:rgba(29,63,110,0.7);color:var(--gold2);padding:8px 13px;text-align:left;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--border);white-space:nowrap;font-weight:500}
+.dt td{padding:7px 13px;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--light);white-space:nowrap}
+.dt tr:hover td{background:rgba(29,63,110,0.2)}
+.dt .r{text-align:right;font-variant-numeric:tabular-nums}
+.dt .pos{color:var(--green)}.dt .neg{color:var(--red)}
+.dt .hl{background:rgba(29,63,110,0.45);color:#fff;font-weight:500}
+.dt .gold{color:var(--gold3);font-weight:500}
+.mth-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1px;background:var(--border);margin-bottom:24px}
+.mth{background:var(--navy2);padding:20px 22px;transition:background 0.2s}.mth:hover{background:rgba(22,48,88,0.98)}
+.mth-cat{font-family:var(--sans);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:7px}
+.mth-val{font-family:var(--serif);font-size:16px;color:#e8dcc8}
+.file-section{border-top:1px solid var(--border);padding-top:28px;margin-top:28px}
+.file-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.file-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border:1px solid var(--border-gold);font-family:var(--sans);font-size:11px;color:var(--gold2);background:rgba(184,146,42,0.05);cursor:pointer;transition:all 0.2s;text-decoration:none;letter-spacing:0.04em}
+.file-btn:hover{background:rgba(184,146,42,0.15);border-color:var(--gold2);color:var(--gold3)}
+.file-btn.active-btn{background:rgba(184,146,42,0.18);border-color:var(--gold2)}
+.doc-viewer{display:none;margin-top:14px;border:1px solid var(--border-gold);background:var(--navy)}
+.doc-viewer.open{display:block}
+.dv-header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border);background:rgba(29,63,110,0.4)}
+.dv-title{font-family:var(--sans);font-size:11px;color:var(--gold2);letter-spacing:0.06em}
+.dv-actions{display:flex;gap:8px}
+.dv-btn{font-family:var(--sans);font-size:10px;padding:4px 10px;border:1px solid var(--border);color:var(--muted);cursor:pointer;background:none;transition:all 0.2s;letter-spacing:0.04em}
+.dv-btn:hover{border-color:var(--gold2);color:var(--gold2)}
+.doc-viewer iframe{width:100%;height:540px;border:none;display:block}
+.proj-footer{border-top:1px solid var(--border);padding:24px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.proj-footer p{font-family:var(--sans);font-size:11px;color:var(--muted)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-family:var(--sans);font-size:11px;color:var(--gold2);text-decoration:none;letter-spacing:0.04em;transition:opacity 0.2s}.nav-links a:hover{opacity:0.7}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.topnav{padding:0 20px}.proj-hero-content,.wrap,.proj-footer{padding-left:20px;padding-right:20px}.chart-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="topnav"><div class="topnav-inner">
+  <a href="index.html" class="back-btn">Back to Portfolio</a>
+  <span class="nav-logo">Gauravi <em>Jain</em></span>
+  <div class="nav-links"><a href="project_02_jpmorgan.html" style="text-decoration:none;font-family:var(--sans);font-size:11px;color:var(--gold2)">JPMorgan DCF →</a></div>
+</div></nav>
+<section class="proj-hero">
+  <div class="proj-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80')"></div>
+  <div class="proj-hero-ov"></div>
+  <div class="proj-hero-content">
+<div class="proj-eyebrow">Project 01 · Real Estate DCF</div>
+<h1 class="proj-h1">Ridge Business Center<br><em>Acquisition DCF Model</em></h1>
+<p class="proj-tagline">Full levered & unlevered acquisition model for a 5-suite commercial property. Built to evaluate investment viability via IRR, equity multiple, NOI projection, and terminal cap rate exit.</p>
+<div class="proj-hero-metrics">
+  <div class="hm"><strong>$5,000,000</strong>Purchase Price</div>
+  <div class="hm"><strong class="g">17.72%</strong>Levered IRR</div>
+  <div class="hm"><strong>2.11×</strong>Equity Multiple</div>
+  <div class="hm"><strong class="g">$5,367,789</strong>Net Sale Proceeds (Yr 5)</div>
+  <div class="hm"><strong>75%</strong>LTV</div>
+</div>
+</div>
+</section>
+
+<div class="wrap">
+  <div class="sec-block reveal">
+    <div class="sec-label">Key Findings</div>
+    <div class="insight-grid">
+      <div class="ic"><div class="ic-lbl">Levered IRR</div><div class="ic-num g">17.72%</div><div class="ic-desc">Strong risk-adjusted return above typical commercial RE hurdle rate of 12–15%</div></div>
+      <div class="ic"><div class="ic-lbl">Equity Multiple</div><div class="ic-num">2.11×</div><div class="ic-desc">$1.25M equity grows to $2.64M over 5 years — 111% return on equity invested</div></div>
+      <div class="ic"><div class="ic-lbl">Year 1 NOI</div><div class="ic-num">$287,750</div><div class="ic-desc">Net Operating Income after all operating expenses and capex in Year 1</div></div>
+      <div class="ic"><div class="ic-lbl">Year 5 NOI</div><div class="ic-num g">$410,800</div><div class="ic-desc">Organic NOI growth driven by annual rent escalations across all 5 suites</div></div>
+    </div>
+    <div class="callout"><span class="callout-icon">💡</span><span class="callout-txt"><strong>Key Insight:</strong> The deal's return is driven primarily by the Year 5 sale proceeds ($5.37M) rather than operating cash flow — typical of commercial RE acquisitions where appreciation creates the bulk of value. The Short Strangle on annual cash flow is positive every year, validating operational viability.</span></div>
+    <div class="callout"><span class="callout-icon">📐</span><span class="callout-txt"><strong>Terminal Exit:</strong> Applied a 7.5% terminal cap rate to Year 5 NOI of $410,800 → Gross Sale Price $5,477,335. After 2% selling costs = <strong>Net $5,367,789</strong> — the primary driver of the IRR.</span></div>
+  </div>
+
+  <div class="sec-block reveal">
+    <div class="sec-label">Yearly Cash Flow Model — Real Data</div>
+    <div class="chart-grid">
+      <div class="chart-box"><div class="chart-title">NOI vs. Debt Service ($)</div><canvas id="ridgeNOI"></canvas></div>
+      <div class="chart-box"><div class="chart-title">Cumulative Cash Flow After Debt ($)</div><canvas id="ridgeCF"></canvas></div>
+    </div>
+    <div class="tbl-scroll"><table class="dt">
+      <thead><tr><th>Line Item</th><th class="r">Year 1</th><th class="r">Year 2</th><th class="r">Year 3</th><th class="r">Year 4</th><th class="r">Year 5</th><th class="r">Total</th></tr></thead>
+      <tbody>
+        <tr><td>Suite 1001</td><td class="r">$121,500</td><td class="r">$125,145</td><td class="r">$128,899</td><td class="r">$132,766</td><td class="r">$136,749</td><td class="r">$645,060</td></tr>
+        <tr><td>Suite 1002</td><td class="r">$115,000</td><td class="r">$118,450</td><td class="r">$122,004</td><td class="r">$125,664</td><td class="r">$129,434</td><td class="r">$610,551</td></tr>
+        <tr><td>Suite 1003</td><td class="r">$161,250</td><td class="r">$166,088</td><td class="r">$171,070</td><td class="r">$176,202</td><td class="r">$181,488</td><td class="r">$856,098</td></tr>
+        <tr><td>Suite 1004</td><td class="r">$60,000</td><td class="r">$63,000</td><td class="r">$66,150</td><td class="r">$69,458</td><td class="r">$72,930</td><td class="r">$331,538</td></tr>
+        <tr><td>Suite 1005</td><td class="r">$120,000</td><td class="r">$126,000</td><td class="r">$132,300</td><td class="r">$138,915</td><td class="r">$145,861</td><td class="r">$663,076</td></tr>
+        <tr class="hl"><td>Total Rental Income</td><td class="r">$577,750</td><td class="r">$598,683</td><td class="r">$620,423</td><td class="r">$643,005</td><td class="r">$666,462</td><td class="r">$3,106,322</td></tr>
+        <tr><td>Operating Expenses</td><td class="r neg">($190,000)</td><td class="r neg">($193,800)</td><td class="r neg">($197,676)</td><td class="r neg">($201,630)</td><td class="r neg">($205,662)</td><td class="r neg">($988,768)</td></tr>
+        <tr><td>Capital Expenditure</td><td class="r neg">($100,000)</td><td class="r neg">($62,500)</td><td class="r neg">($50,000)</td><td class="r neg">($50,000)</td><td class="r neg">($50,000)</td><td class="r neg">($312,500)</td></tr>
+        <tr class="hl"><td>Net Operating Income</td><td class="r pos">$287,750</td><td class="r pos">$342,383</td><td class="r pos">$372,747</td><td class="r pos">$391,375</td><td class="r pos">$410,800</td><td class="r pos">$1,805,055</td></tr>
+        <tr><td>Debt Service (P&I)</td><td class="r neg">($237,527)</td><td class="r neg">($237,527)</td><td class="r neg">($237,527)</td><td class="r neg">($237,527)</td><td class="r neg">($237,527)</td><td class="r neg">($1,187,633)</td></tr>
+        <tr class="hl"><td>Cash Flow After Debt</td><td class="r pos">$50,223</td><td class="r pos">$104,856</td><td class="r pos">$135,220</td><td class="r pos">$153,849</td><td class="r pos">$173,274</td><td class="r pos">$617,422</td></tr>
+        <tr><td>Net Sale Proceeds (Yr 5)</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r pos">$5,367,789</td><td class="r pos">$5,367,789</td></tr>
+        <tr class="hl"><td>Total CF After Debt + Sale</td><td class="r pos">$50,223</td><td class="r pos">$104,856</td><td class="r pos">$135,220</td><td class="r pos">$153,849</td><td class="r pos">$5,541,062</td><td class="r pos">$5,985,210</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sec-block reveal">
+    <div class="sec-label">Sources, Uses & Exit</div>
+    <div class="mth-grid">
+      <div class="mth"><div class="mth-cat">Debt (75% LTV)</div><div class="mth-val">$3,750,000</div></div>
+      <div class="mth"><div class="mth-cat">Equity (25%)</div><div class="mth-val">$1,250,000</div></div>
+      <div class="mth"><div class="mth-cat">Loan Fee (1%)</div><div class="mth-val">$37,500</div></div>
+      <div class="mth"><div class="mth-cat">Terminal Cap Rate</div><div class="mth-val">7.50%</div></div>
+      <div class="mth"><div class="mth-cat">Gross Sale Price</div><div class="mth-val">$5,477,335</div></div>
+      <div class="mth"><div class="mth-cat">Net Sale (–2% cost)</div><div class="mth-val">$5,367,789</div></div>
+    </div>
+  </div>
+  
+  <div class="sec-block reveal">
+    <div class="sec-label">Methodology</div>
+    <div class="callout"><span class="callout-icon">🏗</span><span class="callout-txt"><strong>Model Structure:</strong> Built as a levered acquisition model with separate suite-by-suite rent escalation (Suite 1001–1003: 3% annual; 1004–1005: 5% annual). Operating expenses grown at 2% p.a. Loan amortisation at fixed P&I of $237,527/yr on $3.75M at fixed rate over 25 years.</span></div>
+    <div class="callout"><span class="callout-icon">📊</span><span class="callout-txt"><strong>IRR Calculation:</strong> XIRR applied to equity cash flows — initial outlay of ($1,250,000) against 5 years of cash flow after debt service plus terminal sale proceeds. Levered IRR = <strong>17.72%</strong>. Unlevered IRR calculated separately on project-level NOI.</span></div>
+  </div>
+
+<div class="file-section reveal">
+  <div class="sec-label">Project Files</div>
+  <div class="file-btns"><a class="file-btn" onclick="openViewer('p1','https://docs.google.com/spreadsheets/d/17J4hFzKHVnHkBzMq6SqlrYfczhcBE1ea/preview','FA-DCF Excel Model','https://docs.google.com/spreadsheets/d/17J4hFzKHVnHkBzMq6SqlrYfczhcBE1ea/edit?usp=sharing')">📊 FA-DCF Excel Model</a>
+        </div>
+  <div class="doc-viewer" id="viewer-p1">
+    <div class="dv-header"><span class="dv-title" id="vtitle-p1">Document</span>
+      <div class="dv-actions"><button class="dv-btn" onclick="openExt('p1')">Open in new tab ↗</button><button class="dv-btn" onclick="closeViewer('p1')">✕ Close</button></div></div>
+    <iframe id="vframe-p1" src="" allowfullscreen></iframe>
+  </div>
+</div></div>
+<footer class="proj-footer">
+  <p>© 2024 Gauravi Jain · All rights reserved · View only</p>
+  <div class="nav-links">
+    <a href="index.html">Portfolio</a>
+    <a href="certificates.html">Certificates</a>
+    <a href="project_02_jpmorgan.html">Next Project →</a>
+  </div>
+</footer>
+<script>
+
+let curUrl={},curExt={};
+function openViewer(id,eu,title,xu){
+  const v=document.getElementById('viewer-'+id),f=document.getElementById('vframe-'+id),t=document.getElementById('vtitle-'+id);
+  if(!v||!f)return;
+  if(v.classList.contains('open')&&curUrl[id]===eu){closeViewer(id);return;}
+  curUrl[id]=eu;curExt[id]=xu||eu;f.src=eu;if(t)t.textContent=title;
+  v.classList.add('open');
+  document.querySelectorAll('.file-btn').forEach(b=>b.classList.remove('active-btn'));
+  if(event&&event.currentTarget)event.currentTarget.classList.add('active-btn');
+  setTimeout(()=>v.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+}
+function closeViewer(id){const v=document.getElementById('viewer-'+id),f=document.getElementById('vframe-'+id);if(v)v.classList.remove('open');if(f)f.src='';curUrl[id]=null;document.querySelectorAll('.file-btn').forEach(b=>b.classList.remove('active-btn'));}
+function openExt(id){const u=curExt[id];if(u)window.open(u,'_blank');}
+const io=new IntersectionObserver(e=>{e.forEach((en,i)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('visible'),i*60);io.unobserve(en.target);}});},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','p','u'].includes(e.key.toLowerCase()))e.preventDefault();});
+
+
+const C={gold:'#d4aa4a',green:'#22c55e',red:'#ef4444',grid:'rgba(255,255,255,0.05)',tick:'#8aa0be'};
+const bOpts=(pre='',pct=false)=>({responsive:true,plugins:{legend:{labels:{color:C.tick,font:{size:10,family:'Inter'}}}},scales:{x:{ticks:{color:C.tick,font:{size:10,family:'Inter'}},grid:{color:C.grid}},y:{ticks:{color:C.tick,font:{size:10,family:'Inter'},callback:pct?v=>v+'%':v=>pre+v.toLocaleString()},grid:{color:C.grid}}}});
+new Chart('ridgeNOI',{type:'bar',data:{labels:['Yr1','Yr2','Yr3','Yr4','Yr5'],datasets:[
+  {label:'NOI',data:[287750,342383,372747,391375,410800],backgroundColor:'rgba(212,170,74,0.7)',borderColor:C.gold,borderWidth:1},
+  {label:'Debt Service',data:[237527,237527,237527,237527,237527],backgroundColor:'rgba(239,68,68,0.4)',borderColor:C.red,borderWidth:1}
+]},options:bOpts('$')});
+const cum=[50223,155079,290299,444148,617422];
+new Chart('ridgeCF',{type:'line',data:{labels:['Yr1','Yr2','Yr3','Yr4','Yr5'],datasets:[{label:'Cumulative CF',data:cum,borderColor:C.green,backgroundColor:'rgba(34,197,94,0.12)',borderWidth:2,pointRadius:4,pointBackgroundColor:C.green,tension:0.3,fill:true}]},options:{...bOpts('$'),plugins:{legend:{display:false}}}});
+
+</script>
+</body></html>

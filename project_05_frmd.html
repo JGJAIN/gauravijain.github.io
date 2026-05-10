@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Options Strategy Analysis — HDFC Bank — Gauravi Jain</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0a1628;--navy2:#0f2040;--navy3:#163058;--gold:#b8922a;--gold2:#d4aa4a;--gold3:#f0d080;--muted:#8aa0be;--light:#c8d8ee;--border:rgba(255,255,255,0.12);--border-gold:rgba(184,146,42,0.3);--green:#22c55e;--red:#ef4444;--serif:'EB Garamond','Times New Roman',Georgia,serif;--sans:'Inter',sans-serif;}
+html{scroll-behavior:smooth}body{background:var(--navy);color:#e8dcc8;font-family:var(--serif);overflow-x:hidden;-webkit-user-select:none;user-select:none;line-height:1.6}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--navy)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+.topnav{position:sticky;top:0;z-index:200;background:rgba(10,22,40,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 48px}
+.topnav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:15px 0}
+.back-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.back-btn:hover{color:var(--gold2)}.back-btn::before{content:'←';font-size:14px}
+.nav-logo{font-family:var(--serif);font-size:18px;color:#fff;font-weight:600}.nav-logo em{color:var(--gold2);font-style:italic}
+.proj-hero{position:relative;min-height:54vh;display:flex;align-items:flex-end;overflow:hidden}
+.proj-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.05)}
+.proj-hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,40,0.98) 0%,rgba(10,22,40,0.65) 55%,rgba(10,22,40,0.2) 100%)}
+.proj-hero-content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 48px 52px;width:100%}
+.proj-eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.proj-eyebrow::before{content:'';display:inline-block;width:32px;height:1px;background:var(--gold2)}
+.proj-h1{font-family:var(--serif);font-size:clamp(30px,4.5vw,58px);font-weight:600;color:#fff;line-height:1.1;margin-bottom:14px;letter-spacing:-0.01em}
+.proj-h1 em{color:var(--gold3);font-style:italic;font-weight:400}
+.proj-tagline{font-family:var(--sans);font-size:14px;color:var(--muted);font-weight:300;max-width:600px;line-height:1.75;margin-bottom:28px}
+.proj-hero-metrics{display:flex;flex-wrap:wrap;gap:12px}
+.hm{padding:8px 16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);font-family:var(--sans);font-size:11px;color:var(--light)}
+.hm strong{color:var(--gold2);font-weight:500;display:block;font-size:16px;margin-bottom:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:60px 48px}
+.sec-label{font-family:var(--sans);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:32px;display:flex;align-items:center;gap:16px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border-gold)}
+.sec-block{margin-bottom:60px}
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:36px}
+.ic{background:var(--navy2);border:1px solid var(--border-gold);border-left:4px solid var(--gold2);padding:22px}
+.ic-num{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--gold2);line-height:1;margin-bottom:5px}
+.ic-num.g{color:var(--green)}.ic-num.r{color:var(--red)}.ic-num.w{color:#fff}
+.ic-lbl{font-family:var(--sans);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ic-desc{font-family:var(--sans);font-size:12px;color:var(--light);font-weight:300;line-height:1.6}
+.callout{background:rgba(200,168,75,0.06);border:1px solid var(--border-gold);border-left:4px solid var(--gold2);padding:18px 22px;margin-bottom:16px;display:flex;align-items:flex-start;gap:14px}
+.callout-icon{font-size:16px;flex-shrink:0;margin-top:3px}
+.callout-txt{font-family:var(--sans);font-size:13px;color:var(--light);line-height:1.75;font-weight:300}
+.callout-txt strong{color:var(--gold2);font-weight:500}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.chart-box{background:rgba(15,32,64,0.5);border:1px solid var(--border);padding:22px}
+.chart-title{font-family:var(--sans);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px}
+canvas{max-height:260px}
+.tbl-scroll{overflow-x:auto;border:1px solid var(--border);margin-bottom:16px}
+.dt{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:12px}
+.dt th{background:rgba(29,63,110,0.7);color:var(--gold2);padding:8px 13px;text-align:left;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--border);white-space:nowrap;font-weight:500}
+.dt td{padding:7px 13px;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--light);white-space:nowrap}
+.dt tr:hover td{background:rgba(29,63,110,0.2)}
+.dt .r{text-align:right;font-variant-numeric:tabular-nums}
+.dt .pos{color:var(--green)}.dt .neg{color:var(--red)}
+.dt .hl{background:rgba(29,63,110,0.45);color:#fff;font-weight:500}
+.dt .gold{color:var(--gold3);font-weight:500}
+.mth-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1px;background:var(--border);margin-bottom:24px}
+.mth{background:var(--navy2);padding:20px 22px;transition:background 0.2s}.mth:hover{background:rgba(22,48,88,0.98)}
+.mth-cat{font-family:var(--sans);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:7px}
+.mth-val{font-family:var(--serif);font-size:16px;color:#e8dcc8}
+.file-section{border-top:1px solid var(--border);padding-top:28px;margin-top:28px}
+.file-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.file-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border:1px solid var(--border-gold);font-family:var(--sans);font-size:11px;color:var(--gold2);background:rgba(184,146,42,0.05);cursor:pointer;transition:all 0.2s;text-decoration:none;letter-spacing:0.04em}
+.file-btn:hover{background:rgba(184,146,42,0.15);border-color:var(--gold2);color:var(--gold3)}
+.file-btn.active-btn{background:rgba(184,146,42,0.18);border-color:var(--gold2)}
+.doc-viewer{display:none;margin-top:14px;border:1px solid var(--border-gold);background:var(--navy)}
+.doc-viewer.open{display:block}
+.dv-header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border);background:rgba(29,63,110,0.4)}
+.dv-title{font-family:var(--sans);font-size:11px;color:var(--gold2);letter-spacing:0.06em}
+.dv-actions{display:flex;gap:8px}
+.dv-btn{font-family:var(--sans);font-size:10px;padding:4px 10px;border:1px solid var(--border);color:var(--muted);cursor:pointer;background:none;transition:all 0.2s;letter-spacing:0.04em}
+.dv-btn:hover{border-color:var(--gold2);color:var(--gold2)}
+.doc-viewer iframe{width:100%;height:540px;border:none;display:block}
+.proj-footer{border-top:1px solid var(--border);padding:24px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.proj-footer p{font-family:var(--sans);font-size:11px;color:var(--muted)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-family:var(--sans);font-size:11px;color:var(--gold2);text-decoration:none;letter-spacing:0.04em;transition:opacity 0.2s}.nav-links a:hover{opacity:0.7}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.topnav{padding:0 20px}.proj-hero-content,.wrap,.proj-footer{padding-left:20px;padding-right:20px}.chart-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="topnav"><div class="topnav-inner">
+  <a href="index.html" class="back-btn">Back to Portfolio</a>
+  <span class="nav-logo">Gauravi <em>Jain</em></span>
+  <div class="nav-links"><a href="project_04_steel.html" class="nav-links" style="text-decoration:none;font-family:var(--sans);font-size:11px;color:var(--muted)">← Steel Sector</a><a href="project_06_hpcl.html" style="text-decoration:none;font-family:var(--sans);font-size:11px;color:var(--gold2)">HPCL →</a></div>
+</div></nav>
+<section class="proj-hero">
+  <div class="proj-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&q=80')"></div>
+  <div class="proj-hero-ov"></div>
+  <div class="proj-hero-content"><div class="proj-eyebrow">Project 05 · Forex & Derivatives</div>
+<h1 class="proj-h1">Options Strategy Analysis<br><em>HDFC Bank — Live MTM P&L</em></h1>
+<p class="proj-tagline">Live MTM P&L tracking of three options strategies on HDFC Bank across 20 trading sessions in March 2024. All data extracted from real NSE market prices — Short Strangle, Butterfly, and Bull Call Spread.</p>
+<div class="proj-hero-metrics">
+  <div class="hm"><strong class="g">+₹20,268</strong>Short Strangle Final P&L</div>
+  <div class="hm"><strong class="g">+₹5,335</strong>Bull Call Spread Final P&L</div>
+  <div class="hm"><strong class="r">–₹6,298</strong>Butterfly Final P&L</div>
+  <div class="hm"><strong>HDFC Bank</strong>Underlying Asset</div>
+  <div class="hm"><strong>March 2024</strong>20 Trading Sessions</div>
+</div></div>
+</section>
+<div class="wrap">
+  <div class="sec-block reveal"><div class="sec-label">Key Findings</div>
+    <div class="insight-grid">
+      <div class="ic"><div class="ic-lbl">Short Strangle — Winner</div><div class="ic-num g">+₹20,268</div><div class="ic-desc">Best performer: sold 1450CE + 1350PE. HDFC stayed range-bound allowing both legs to decay profitably</div></div>
+      <div class="ic"><div class="ic-lbl">Bull Call Spread</div><div class="ic-num g">+₹5,335</div><div class="ic-desc">Long 1350CE + Short 1400CE. Limited risk-reward worked in mild bullish environment</div></div>
+      <div class="ic"><div class="ic-lbl">Butterfly — Loser</div><div class="ic-num r">–₹6,298</div><div class="ic-desc">Neutral strategy hurt by large intraday swings on 11 Mar (–₹1,925) and 21 Mar (–₹2,255)</div></div>
+      <div class="ic"><div class="ic-lbl">HDFC Range Mar 2024</div><div class="ic-num">₹1,427–₹1,461</div><div class="ic-desc">Stock stayed within the Short Strangle's profitable zone for most of the 20 sessions</div></div>
+    </div>
+    <div class="callout"><span class="callout-icon">💡</span><span class="callout-txt"><strong>Key Insight:</strong> The Short Strangle's superior performance (vs. Bull Call Spread) proves that theta decay (time premium capture) was the dominant factor in March 2024 — not directional movement. HDFC's relatively low realised volatility vs. implied volatility created the ideal environment for premium sellers.</span></div>
+    <div class="callout"><span class="callout-icon">📉</span><span class="callout-txt"><strong>Butterfly's Fatal Day — 12 March:</strong> HDFC jumped from ₹1,427.80 to ₹1,459.55 (231bp move) on 11–12 March, destroying the Butterfly's narrow profitable zone. Single-day loss of <strong>–₹3,575</strong> wiped out prior gains. This illustrates the Butterfly's extreme sensitivity to large moves.</span></div>
+  </div>
+  <div class="sec-block reveal"><div class="sec-label">Live MTM P&L — All 3 Strategies (Real Data)</div>
+    <div class="chart-grid">
+      <div class="chart-box"><div class="chart-title">Cumulative P&L — Short Strangle (₹)</div><canvas id="ssChart"></canvas></div>
+      <div class="chart-box"><div class="chart-title">HDFC Bank Close Price (₹)</div><canvas id="ssStock"></canvas></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-box"><div class="chart-title">Cumulative P&L — Bull Call Spread (₹)</div><canvas id="bcChart"></canvas></div>
+      <div class="chart-box"><div class="chart-title">Cumulative P&L — Butterfly (₹)</div><canvas id="bfChart"></canvas></div>
+    </div>
+  </div>
+  <div class="sec-block reveal"><div class="sec-label">Short Strangle — Daily P&L Table (Real NSE Data)</div>
+    <div class="tbl-scroll"><table class="dt">
+      <thead><tr><th>Date</th><th class="r">HDFC Close (₹)</th><th class="r">Daily P&L (₹)</th><th class="r">Cumulative (₹)</th></tr></thead>
+      <tbody>
+<tr><td>01 Mar</td><td class="r">1430.75</td><td class="r pos">+₹990</td><td class="r pos">+₹990</td></tr><tr><td>02 Mar</td><td class="r">1430.75</td><td class="r pos">+₹770</td><td class="r pos">+₹1,760</td></tr><tr><td>04 Mar</td><td class="r">1432.70</td><td class="r pos">+₹1,238</td><td class="r pos">+₹2,998</td></tr><tr><td>05 Mar</td><td class="r">1440.85</td><td class="r neg">-₹468</td><td class="r pos">+₹2,530</td></tr><tr><td>06 Mar</td><td class="r">1442.60</td><td class="r pos">+₹1,018</td><td class="r pos">+₹3,548</td></tr><tr><td>07 Mar</td><td class="r">1446.10</td><td class="r pos">+₹990</td><td class="r pos">+₹4,538</td></tr><tr><td>11 Mar</td><td class="r">1427.80</td><td class="r pos">+₹4,098</td><td class="r pos">+₹8,635</td></tr><tr><td>12 Mar</td><td class="r">1459.55</td><td class="r neg">-₹6,682</td><td class="r pos">+₹1,952</td></tr><tr><td>13 Mar</td><td class="r">1460.40</td><td class="r pos">+₹1,100</td><td class="r pos">+₹3,052</td></tr><tr><td>14 Mar</td><td class="r">1455.45</td><td class="r pos">+₹1,292</td><td class="r pos">+₹4,345</td></tr><tr><td>15 Mar</td><td class="r">1452.65</td><td class="r pos">+₹3,685</td><td class="r pos">+₹8,030</td></tr><tr><td>18 Mar</td><td class="r">1446.05</td><td class="r pos">+₹2,282</td><td class="r pos">+₹10,312</td></tr><tr><td>19 Mar</td><td class="r">1449.35</td><td class="r pos">+₹1,732</td><td class="r pos">+₹12,045</td></tr><tr><td>20 Mar</td><td class="r">1431.05</td><td class="r pos">+₹3,960</td><td class="r pos">+₹16,005</td></tr><tr><td>21 Mar</td><td class="r">1445.75</td><td class="r neg">-₹935</td><td class="r pos">+₹15,070</td></tr><tr><td>22 Mar</td><td class="r">1442.85</td><td class="r pos">+₹1,705</td><td class="r pos">+₹16,775</td></tr><tr><td>26 Mar</td><td class="r">1442.85</td><td class="r pos">+₹2,998</td><td class="r pos">+₹19,772</td></tr><tr><td>27 Mar</td><td class="r">1440.70</td><td class="r pos">+₹522</td><td class="r pos">+₹20,295</td></tr><tr><td>28 Mar</td><td class="r">1447.90</td><td class="r neg">-₹28</td><td class="r pos">+₹20,268</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+<div class="file-section reveal">
+  <div class="sec-label">Project Files</div>
+  <div class="file-btns"><a class="file-btn" onclick="openViewer('p5','https://docs.google.com/spreadsheets/d/1-6OSZpNAr05dZxqJoixPVdoVN0M2MvIs/preview','FRMD Excel Model','https://docs.google.com/spreadsheets/d/1-6OSZpNAr05dZxqJoixPVdoVN0M2MvIs/edit?usp=sharing')">📊 FRMD Excel Model</a>
+        <a class="file-btn" onclick="openViewer('p5','https://drive.google.com/file/d/1gOgetNx6g9xjAAojmeE8-6Hk9yJXh6Wt/preview','Strategy Report PDF','https://drive.google.com/file/d/1gOgetNx6g9xjAAojmeE8-6Hk9yJXh6Wt/view')">📄 Strategy Report PDF</a>
+        <a class="file-btn" onclick="openViewer('p5','https://drive.google.com/file/d/1Fvy-eEc4G9QPRQ4EUWfpV9e2E_w6jvpM/preview','Full Report PDF','https://drive.google.com/file/d/1Fvy-eEc4G9QPRQ4EUWfpV9e2E_w6jvpM/view')">📄 Full Report PDF</a>
+        </div>
+  <div class="doc-viewer" id="viewer-p5">
+    <div class="dv-header"><span class="dv-title" id="vtitle-p5">Document</span>
+      <div class="dv-actions"><button class="dv-btn" onclick="openExt('p5')">Open in new tab ↗</button><button class="dv-btn" onclick="closeViewer('p5')">✕ Close</button></div></div>
+    <iframe id="vframe-p5" src="" allowfullscreen></iframe>
+  </div>
+</div></div>
+<footer class="proj-footer">
+  <p>© 2024 Gauravi Jain · All rights reserved · View only</p>
+  <div class="nav-links">
+    <a href="index.html">Portfolio</a>
+    <a href="certificates.html">Certificates</a>
+    <a href="project_06_hpcl.html">Next Project →</a>
+  </div>
+</footer>
+<script>
+
+let curUrl={},curExt={};
+function openViewer(id,eu,title,xu){
+  const v=document.getElementById('viewer-'+id),f=document.getElementById('vframe-'+id),t=document.getElementById('vtitle-'+id);
+  if(!v||!f)return;
+  if(v.classList.contains('open')&&curUrl[id]===eu){closeViewer(id);return;}
+  curUrl[id]=eu;curExt[id]=xu||eu;f.src=eu;if(t)t.textContent=title;
+  v.classList.add('open');
+  document.querySelectorAll('.file-btn').forEach(b=>b.classList.remove('active-btn'));
+  if(event&&event.currentTarget)event.currentTarget.classList.add('active-btn');
+  setTimeout(()=>v.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+}
+function closeViewer(id){const v=document.getElementById('viewer-'+id),f=document.getElementById('vframe-'+id);if(v)v.classList.remove('open');if(f)f.src='';curUrl[id]=null;document.querySelectorAll('.file-btn').forEach(b=>b.classList.remove('active-btn'));}
+function openExt(id){const u=curExt[id];if(u)window.open(u,'_blank');}
+const io=new IntersectionObserver(e=>{e.forEach((en,i)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('visible'),i*60);io.unobserve(en.target);}});},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','p','u'].includes(e.key.toLowerCase()))e.preventDefault();});
+
+
+const C={gold:'#d4aa4a',green:'#22c55e',red:'#ef4444',grid:'rgba(255,255,255,0.05)',tick:'#8aa0be'};
+const lineChart=(id,labels,data,color,fill=true)=>new Chart(id,{type:'line',data:{labels,datasets:[{data,borderColor:color,backgroundColor:fill?color.replace('rgb','rgba').replace(')','0.12)'):'transparent',borderWidth:2,pointRadius:3,pointBackgroundColor:color,tension:0.3,fill}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{ticks:{color:C.tick,font:{size:9,family:'Inter'}},grid:{color:C.grid}},y:{ticks:{color:C.tick,font:{size:9,family:'Inter'},callback:v=>'₹'+v.toLocaleString()},grid:{color:C.grid}}}}});
+const d=['01 Mar', '02 Mar', '04 Mar', '05 Mar', '06 Mar', '07 Mar', '11 Mar', '12 Mar', '13 Mar', '14 Mar', '15 Mar', '18 Mar', '19 Mar', '20 Mar', '21 Mar', '22 Mar', '26 Mar', '27 Mar', '28 Mar'];
+const ssCum=[990.0, 1760.0, 2997.5, 2530.0, 3547.5, 4537.5, 8635.0, 1952.5, 3052.5, 4345.0, 8030.0, 10312.5, 12045.0, 16005.0, 15070.0, 16775.0, 19772.5, 20295.0, 20267.5];
+const bcCum=[2860, 2805, 3190, 4152.5, 5170, 5197.5, 4125, 7040, 7287.5, 6655, 6050, 6902.5, 6022.5, 6407.5, 8057.5, 7920, 7645, 9735, 5335];
+const bfCum=[0, 220, 302.5, 330, 55, 0, 1650, -1925, -1842.5, -1430, -935, -440, -1430, 1897.5, -2255, -2062.5, 3107.5, -577.5, -6298];
+const stock=[1430.75, 1430.75, 1432.7, 1440.85, 1442.6, 1446.1, 1427.8, 1459.55, 1460.4, 1455.45, 1452.65, 1446.05, 1449.35, 1431.05, 1445.75, 1442.85, 1442.85, 1440.7, 1447.9];
+lineChart('ssChart',d,ssCum,C.green);
+lineChart('ssStock',d,stock,C.gold,false);
+lineChart('bcChart',d,bcCum,C.green);
+lineChart('bfChart',d,bfCum,C.red);
+
+</script>
+</body></html>
